@@ -21,9 +21,50 @@ total_of_dealer = sum(cards_dict['dealer'])
 print(f"your cards: {cards_dict['user']}, current score: {total_of_user}")
 print(f"dealer's cards: {cards_dict['dealer'][0]}")
 
-game = input("Type 'y' to get another card or type 'n' to end: ")
-if game == 'y':
-    reroll = random.choice([n for n in range(1, 11) if n not in cards_dict['user']])
-    cards_dict['user'].append(reroll)
-total_of_user = sum(cards_dict['user'])
-print(f"your cards: {cards_dict['user']}, current score: {total_of_user}")
+def winner_declaration():
+    print(f"dealers hand: {cards_dict['dealer']} score:{total_of_dealer}")
+    print(f"user hand: {cards_dict['user']} score:{total_of_user}")
+
+while True:
+    game = input("Type 'y' to get another card or type 'n' to end: ")
+    if game == 'y':
+        reroll = random.choice([n for n in cards if n not in cards_dict['user']])
+        if reroll == 11:
+            if total_of_user + reroll > 21:
+                cards_dict['user'].append(1)
+        cards_dict['user'].append(reroll)
+    total_of_user = sum(cards_dict['user'])
+    print(f"your cards: {cards_dict['user']}, current score: {total_of_user}")
+    if total_of_dealer < 17:
+        reroll = random.choice([n for n in cards if n not in cards_dict['dealer']])
+        if reroll == 11:
+            if total_of_dealer + reroll > 21:
+                cards_dict['dealer'].append(1)
+        cards_dict['dealer'].append(reroll)
+    total_of_dealer = sum(cards_dict['dealer'])
+
+    if total_of_user > 21 or total_of_dealer == 21:
+        if total_of_dealer == 21:
+            print("the dealer has aced")
+        winner_declaration()
+        print("you lose")
+        break
+
+    if total_of_dealer > 21 or total_of_user == 21:
+        if total_of_user == 21:
+            print("the user has aced")
+        winner_declaration()
+        print("you win")
+        break
+
+    if total_of_dealer == total_of_dealer:
+        winner_declaration()
+        print("Draw")
+
+    if total_of_user < 21:
+        if total_of_dealer > total_of_user:
+            winner_declaration()
+            print('you win')
+        else:
+            print('you lose')
+            break
