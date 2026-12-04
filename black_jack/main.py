@@ -57,7 +57,7 @@ while True:
         print("you win")
         break
 
-    if total_of_dealer == total_of_dealer:
+    if sum(cards_dict['user']) == sum(cards_dict['dealer']):
         winner_declaration()
         print("Draw")
         break
