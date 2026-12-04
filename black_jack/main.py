@@ -12,8 +12,8 @@ logo = r"""
 """
 print(logo)
 cards = [11, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10]
-#cards_dict= {'user': random.sample(cards, 2), 'dealer': random.sample(cards, 2)}
-cards_dict = {'user': [4, 10], 'dealer': [7, 8]}
+cards_dict= {'user': random.sample(cards, 2), 'dealer': random.sample(cards, 2)}
+#cards_dict = {'user': [4, 10], 'dealer': [7, 8]}
 
 total_of_user = sum(cards_dict['user'])
 total_of_dealer = sum(cards_dict['dealer'])
@@ -60,11 +60,13 @@ while True:
     if total_of_dealer == total_of_dealer:
         winner_declaration()
         print("Draw")
+        break
 
     if total_of_user < 21:
-        if total_of_dealer > total_of_user:
+        if total_of_user > total_of_dealer:
             winner_declaration()
             print('you win')
+            break
         else:
             print('you lose')
             break
