@@ -10,9 +10,6 @@ if difficulty == 'easy':
     lifes = 10
 while True:
     user_guess = int(input('make a guess: '))
-    if user_guess == guessed_number:
-        print('you win')
-        break
     if user_guess > guessed_number:
         print('too high')
         lifes = lifes - 1
@@ -21,6 +18,10 @@ while True:
         print('too low')
         lifes = lifes - 1
         print(f"{lifes} lifes is remaining")
+    else:
+        print(f'you win {user_guess}')
+        break
+
     if lifes == 0:
         print('you have ran out of guesses')
         break
