@@ -38,17 +38,6 @@ coffee_prices = {
     'cappuccino': 130,
 }
 
-#this block calculates the total number of coffee and updates it
-def calculate_resources(coffees):
-    coffee = 0
-    water = 0
-    milk = 0
-
-    for i in total_resources:
-        coffee += total_resources[i]
-        water += total_resources[i]
-        milk += total_resources[i]
-
 #this block displays the available report from total_resources
 def report(total_resources):
     print('The current resource values')
@@ -152,9 +141,10 @@ def greet(total_resources):
     if user_order == 'off':
         print('Thanks for your time!')
         return False
+    else:
+        print("Invalid Input")
     return True
 
 is_on = True
 while is_on:
-    calculate_resources(coffees)
     is_on = greet(total_resources)
