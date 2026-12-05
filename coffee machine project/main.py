@@ -28,6 +28,7 @@ total_resources = {
     'coffee': 100,
     'water': 500,
     'milk': 300,
+    'money': 0,
 }
 
 #prices of each coffee
@@ -54,9 +55,10 @@ def report(total_resources):
     print(f"coffee: {total_resources['coffee']}g")
     print(f"water: {total_resources['water']}ml")
     print(f"milk: {total_resources['milk']}ml")
+    print(f'money {total_resources["money"]}rs')
 
 #this block calculates the resources according the user demanded coffee
-def calculate(user_order,coffees,total_resources):
+def calculate(user_order,coffees,total_resources,coffee_prices):
     #the required resources and the available resources are initialized
     coffee = 0
     milk = 0
@@ -77,29 +79,32 @@ def calculate(user_order,coffees,total_resources):
             milk += total_resources[i]
             required_milk += coffees[user_order][0][i]
 
-    #the resources are checked against available resources once all the resources are satisfied the available resources
-    #are removed from the total_resources
-    if coffee >= required_coffee:
+    #implementation of transaction block
+    isTrue = transaction(user_order, coffee_prices, total_resources)
+    if isTrue:
+        #the resources are checked against available resources once all the resources are satisfied the available resources
+        #are removed from the total_resources
+        if coffee >= required_coffee:
 
-        if milk >= required_milk:
+            if milk >= required_milk:
 
-            if water >= required_water:
+                if water >= required_water:
 
-                remove_from_inventory_coffee = coffee - required_coffee
-                total_resources['coffee'] = remove_from_inventory_coffee
+                    remove_from_inventory_coffee = coffee - required_coffee
+                    total_resources['coffee'] = remove_from_inventory_coffee
 
-                remove_from_inventory_milk = milk - required_milk
-                total_resources['milk'] = remove_from_inventory_milk
+                    remove_from_inventory_milk = milk - required_milk
+                    total_resources['milk'] = remove_from_inventory_milk
 
-                remove_from_inventory_water = water - required_water
-                total_resources['water'] = remove_from_inventory_water
-                order(user_order)
+                    remove_from_inventory_water = water - required_water
+                    total_resources['water'] = remove_from_inventory_water
+                    order(user_order)
+                else:
+                    print("Sorry, you don't have enough water")
             else:
-                print("Sorry, you don't have enough water")
+                print("Sorry, you don't have enough milk")
         else:
-            print("Sorry, you don't have enough milk")
-    else:
-        print("Sorry, you don't have enough coffee")
+            print("Sorry, you don't have enough coffee")
 
 
 #this block takes the user ordered coffee and displays it
@@ -107,7 +112,8 @@ def order(user_order):
     print(f"Here's your {user_order}")
     print('enjoy')
 
-def transcaction(user_order,coffee_prices):
+#transaction block verifies whether the user has payed for the coffee and returns a boolean
+def transaction(user_order, coffee_prices, total_resources):
     price = coffee_prices[user_order]
     print(f"the price of {user_order} is {price}rs")
     hundred = 100
@@ -119,9 +125,12 @@ def transcaction(user_order,coffee_prices):
     total_sum = (hundred * amount_of_hundreds) + (fifties * amount_of_fifties) + (tens * amount_of_tens)
     if total_sum == price:
         print("Transaction Completed")
+        total_resources['money'] = total_resources['money'] + price
+        return True
     else:
         print("Invalid Transaction")
         print(f"Here's your refund {total_sum}rs ")
+        return False
 
 
 #this block interacts with user to get the ordered coffee of user and initializes the block required to complete the task
@@ -130,11 +139,11 @@ def greet(total_resources):
     if user_order == 'report':
         report(total_resources)
     if user_order == 'espresso':
-        calculate(user_order,coffees,total_resources)
+        calculate(user_order,coffees,total_resources,coffee_prices)
     if user_order == 'latte':
-        calculate(user_order,coffees,total_resources)
+        calculate(user_order,coffees,total_resources,coffee_prices)
     if user_order == 'cappuccino':
-        calculate(user_order,coffees,total_resources)
+        calculate(user_order,coffees,total_resources,coffee_prices)
     if user_order == 'off':
         print('Thanks for your time!')
         return False
@@ -144,9 +153,3 @@ is_on = True
 while is_on:
     calculate_resources(coffees)
     is_on = greet(total_resources)
-
-# for i in coffee_prices:
-#     if i == 'latte':
-#         print(coffee_prices[i])
-
-# transcaction(user_order='espresso',coffee_prices=coffee_prices)
