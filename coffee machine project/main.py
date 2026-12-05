@@ -30,6 +30,13 @@ total_resources = {
     'milk': 300,
 }
 
+#prices of each coffee
+coffee_prices = {
+    'espresso': 150,
+    'latte': 100,
+    'cappuccino': 130,
+}
+
 #this block calculates the total number of coffee and updates it
 def calculate_resources(coffees):
     coffee = 0
@@ -100,6 +107,23 @@ def order(user_order):
     print(f"Here's your {user_order}")
     print('enjoy')
 
+def transcaction(user_order,coffee_prices):
+    price = coffee_prices[user_order]
+    print(f"the price of {user_order} is {price}rs")
+    hundred = 100
+    fifties = 50
+    tens = 10
+    amount_of_hundreds = int(input("How many hundreds: "))
+    amount_of_fifties = int(input("How many fifties: "))
+    amount_of_tens = int(input("How many tens: "))
+    total_sum = (hundred * amount_of_hundreds) + (fifties * amount_of_fifties) + (tens * amount_of_tens)
+    if total_sum == price:
+        print("Transaction Completed")
+    else:
+        print("Invalid Transaction")
+        print(f"Here's your refund {total_sum}rs ")
+
+
 #this block interacts with user to get the ordered coffee of user and initializes the block required to complete the task
 def greet(total_resources):
     user_order = str(input('What would you like? (espresso/latte/cappuccino): ')).lower()
@@ -120,3 +144,9 @@ is_on = True
 while is_on:
     calculate_resources(coffees)
     is_on = greet(total_resources)
+
+# for i in coffee_prices:
+#     if i == 'latte':
+#         print(coffee_prices[i])
+
+# transcaction(user_order='espresso',coffee_prices=coffee_prices)
