@@ -158,10 +158,3 @@ is_on = True
 while is_on:
     calculate_resources(coffees)
     is_on = greet(total_resources)
-
-# for i in coffee_prices:
-#     if i == 'latte':
-#         print(coffee_prices[i])
-
-# isTrue = transaction(user_order='espresso',coffee_prices=coffee_prices,total_resources=total_resources)
-# print(isTr)
