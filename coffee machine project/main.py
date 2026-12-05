@@ -1,3 +1,4 @@
+# requrired resources to make coffee
 coffees = {
     'espresso': [
         {
@@ -22,36 +23,34 @@ coffees = {
     ]
 }
 
+#total resources of the coffee
 total_resources = {
     'coffee': 100,
     'water': 500,
     'milk': 300,
 }
 
+#this block calculates the total number of coffee and updates it
 def calculate_resources(coffees):
     coffee = 0
     water = 0
     milk = 0
-    # for i in coffees:
-    #     total_coffee = coffees[i][0]['coffee']
-    #     coffee += total_coffee
-    #     total_water = coffees[i][0]['water']
-    #     water += total_water
-    #     total_milk = coffees[i][0]['milk']
-    #     milk += total_milk
 
     for i in total_resources:
         coffee += total_resources[i]
         water += total_resources[i]
         milk += total_resources[i]
 
+#this block displays the available report from total_resources
 def report(total_resources):
     print('The current resource values')
     print(f"coffee: {total_resources['coffee']}g")
     print(f"water: {total_resources['water']}ml")
     print(f"milk: {total_resources['milk']}ml")
 
+#this block calculates the resources according the user demanded coffee
 def calculate(user_order,coffees,total_resources):
+    #the required resources and the available resources are initialized
     coffee = 0
     milk = 0
     water = 0
@@ -59,6 +58,7 @@ def calculate(user_order,coffees,total_resources):
     required_milk = 0
     required_water = 0
 
+    #the initialized resources are updated using a for loop
     for i in total_resources:
         if i == "coffee":
             coffee += total_resources[i]
@@ -70,7 +70,8 @@ def calculate(user_order,coffees,total_resources):
             milk += total_resources[i]
             required_milk += coffees[user_order][0][i]
 
-
+    #the resources are checked against available resources once all the resources are satisfied the available resources
+    #are removed from the total_resources
     if coffee >= required_coffee:
 
         if milk >= required_milk:
@@ -94,11 +95,12 @@ def calculate(user_order,coffees,total_resources):
         print("Sorry, you don't have enough coffee")
 
 
-
+#this block takes the user ordered coffee and displays it
 def order(user_order):
     print(f"Here's your {user_order}")
     print('enjoy')
 
+#this block interacts with user to get the ordered coffee of user and initializes the block required to complete the task
 def greet(total_resources):
     user_order = str(input('What would you like? (espresso/latte/cappuccino): ')).lower()
     if user_order == 'report':
