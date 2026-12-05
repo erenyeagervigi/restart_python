@@ -121,7 +121,6 @@ def transaction(user_order, coffee_prices, total_resources):
         print(f"Here's your change: {change}rs")
     else:
         print("Invalid Transaction")
-        total_resources['money'] = total_resources['money'] - total_sum
         print(f"Here's your refund {total_sum}rs ")
         return False
     return True
@@ -132,13 +131,13 @@ def greet(total_resources):
     user_order = str(input('What would you like? (espresso/latte/cappuccino): ')).lower()
     if user_order == 'report':
         report(total_resources)
-    if user_order == 'espresso':
+    elif user_order == 'espresso':
         calculate(user_order,coffees,total_resources,coffee_prices)
-    if user_order == 'latte':
+    elif user_order == 'latte':
         calculate(user_order,coffees,total_resources,coffee_prices)
-    if user_order == 'cappuccino':
+    elif user_order == 'cappuccino':
         calculate(user_order,coffees,total_resources,coffee_prices)
-    if user_order == 'off':
+    elif user_order == 'off':
         print('Thanks for your time!')
         return False
     else:
