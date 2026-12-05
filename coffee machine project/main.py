@@ -51,15 +51,6 @@ def report(total_resources):
     print(f"water: {total_resources['water']}ml")
     print(f"milk: {total_resources['milk']}ml")
 
-def espresso():
-    print("Here's your espresso")
-
-def latte():
-    print("Here's your latte")
-
-def cappuccino():
-    print("Here's your cappuccino")
-
 def calculate(user_order,coffees,total_resources):
     coffee = 0
     milk = 0
@@ -80,9 +71,20 @@ def calculate(user_order,coffees,total_resources):
             required_milk += coffees[user_order][0][i]
 
 
-    if coffee > required_coffee:
-        if required_milk < milk:
-            if required_water < water:
+    if coffee >= required_coffee:
+
+        if milk >= required_milk:
+
+            if water >= required_water:
+
+                remove_from_inventory_coffee = coffee - required_coffee
+                total_resources['coffee'] = remove_from_inventory_coffee
+
+                remove_from_inventory_milk = milk - required_milk
+                total_resources['milk'] = remove_from_inventory_milk
+
+                remove_from_inventory_water = water - required_water
+                total_resources['water'] = remove_from_inventory_water
                 order(user_order)
             else:
                 print("Sorry, you don't have enough water")
@@ -104,9 +106,9 @@ def greet(total_resources):
     if user_order == 'espresso':
         calculate(user_order,coffees,total_resources)
     if user_order == 'latte':
-        latte()
+        calculate(user_order,coffees,total_resources)
     if user_order == 'cappuccino':
-        cappuccino()
+        calculate(user_order,coffees,total_resources)
     if user_order == 'off':
         print('Thanks for your time!')
         return False
@@ -116,16 +118,3 @@ is_on = True
 while is_on:
     calculate_resources(coffees)
     is_on = greet(total_resources)
-
-# calculate_resources(coffees)
-# available_inventory = 0
-# inventory = 0
-# for i in total_resources:
-#     if i == "coffee":
-#         print(total_resources[i])
-#         print(coffees['espresso'][0][i])
-    # inventory += coffees['espresso'][0][i]
-# print(f'You have {available_inventory} espressos')
-# for i in coffees:
-#     if i == 'espresso':
-#         print(coffees[i])
