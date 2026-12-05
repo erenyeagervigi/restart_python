@@ -110,6 +110,7 @@ def calculate(user_order,coffees,total_resources,coffee_prices):
 def order(user_order):
     print(f"Here's your {user_order}")
     print('enjoy')
+
 #transaction block verifies whether the user has payed for the coffee and returns a boolean
 def transaction(user_order, coffee_prices, total_resources):
     price = coffee_prices[user_order]
@@ -124,12 +125,17 @@ def transaction(user_order, coffee_prices, total_resources):
     if total_sum == price:
         print("Transaction Completed")
         total_resources['money'] = total_resources['money'] + price
-        return True
+    elif total_sum > price:
+        print("Transaction Completed")
+        total_resources['money'] = total_resources['money'] + price
+        change = total_sum - price
+        print(f"Here's your change: {change}rs")
     else:
         print("Invalid Transaction")
         total_resources['money'] = total_resources['money'] - total_sum
         print(f"Here's your refund {total_sum}rs ")
         return False
+    return True
 
 
 #this block interacts with user to get the ordered coffee of user and initializes the block required to complete the task
@@ -149,9 +155,9 @@ def greet(total_resources):
     return True
 
 is_on = True
-# while is_on:
-#     calculate_resources(coffees)
-#     is_on = greet(total_resources)
+while is_on:
+    calculate_resources(coffees)
+    is_on = greet(total_resources)
 
 # for i in coffee_prices:
 #     if i == 'latte':
