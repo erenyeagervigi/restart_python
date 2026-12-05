@@ -80,8 +80,17 @@ def calculate(user_order,coffees,total_resources):
             required_milk += coffees[user_order][0][i]
 
 
-    print(coffee)
-    print(required_coffee)
+    if coffee > required_coffee:
+        if required_milk < milk:
+            if required_water < water:
+                order(user_order)
+            else:
+                print("Sorry, you don't have enough water")
+        else:
+            print("Sorry, you don't have enough milk")
+    else:
+        print("Sorry, you don't have enough coffee")
+
 
 
 def order(user_order):
