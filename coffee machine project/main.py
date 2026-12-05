@@ -22,11 +22,12 @@ coffees = {
     ]
 }
 
-def report(coffees):
-    print('The current resource values')
+total_resources = {}
+
+def calculate_resources(coffees):
+    coffee = 0
     water = 0
     milk = 0
-    coffee = 0
     for i in coffees:
         total_coffee = coffees[i][0]['coffee']
         coffee += total_coffee
@@ -34,9 +35,16 @@ def report(coffees):
         water += total_water
         total_milk = coffees[i][0]['milk']
         milk += total_milk
-    print(f"coffee: {coffee}")
-    print(f"water: {water}")
-    print(f"milk: {milk}")
+
+    total_resources['coffee'] = coffee
+    total_resources['water'] = water
+    total_resources['milk'] = milk
+
+def report(total_resources):
+    print('The current resource values')
+    print(f"coffee: {total_resources['coffee']}")
+    print(f"water: {total_resources['water']}")
+    print(f"milk: {total_resources['milk']}")
 
 def espresso():
     print("Here's your espresso")
@@ -47,10 +55,10 @@ def latte():
 def cappuccino():
     print("Here's your cappuccino")
 
-def greet(coffees):
+def greet(total_resources):
     user_order = str(input('What would you like? (espresso/latte/cappuccino): ')).lower()
     if user_order == 'report':
-        report(coffees)
+        report(total_resources)
     if user_order == 'espresso':
         espresso()
     if user_order == 'latte':
@@ -61,11 +69,8 @@ def greet(coffees):
          return False
     return True
 
-# is_on = True
-# while is_on:
-#    is_on = greet(coffees)
+is_on = True
+while is_on:
+    calculate_resources(coffees)
+    is_on = greet(total_resources)
 
-for i in coffees:
-    if i == 'espresso':
-        print(coffees[i][0]['coffee'])
-        coffee = coffees[i][0]['coffee']
