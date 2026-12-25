@@ -13,7 +13,7 @@ def greet():
 def guess(name):
     response = requests.get("https://api.agify.io", params={"name": name}).json()
     response_gender = response = requests.get("https://api.genderize.io", params={"name": name}).json()
-    return render_template("guess.html",name=name,age=response['age'],gender=response_gender['gender'])
+    return render_template("guess.html",name=name,age=response,gender=response_gender)
 
 if __name__=='__main__':
     app.run(debug=True)
