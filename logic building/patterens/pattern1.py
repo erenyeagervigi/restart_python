@@ -23,4 +23,21 @@ def diamond(n):
     triangle(n)
     inverted_triangle(n)
 
-diamond(4)
+def right_angled_triangle(n):
+    def upper(n):
+        for i in range(n):
+            for j in range(i):
+                print("*", end="")
+            print(" ")
+
+    def lower(n):
+        for i in range(n):
+            for j in range(n-i):
+                print("*", end="")
+            print(" ")
+
+    upper(n)
+    lower(n)
+
+right_angled_triangle(4)
+
