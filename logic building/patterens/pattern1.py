@@ -39,5 +39,26 @@ def right_angled_triangle(n):
     upper(n)
     lower(n)
 
-right_angled_triangle(4)
+def hollow_dimond(n):
+    def upper(n):
+        for i in range(1,n):
+            for j in range(n-i):
+                print(" ", end="")
+            for j in range(2*i-1):
+                print("*", end="")
+            for j in range(n-i):
+                print(" ", end="")
+            print("")
+    def lower(n):
+        for i in range(n):
+                for j in range(i):
+                    print(" ", end="")
+                for j in range((2 * n) - (2 * i + 1)):
+                    print("*", end="")
+                for j in range(i):
+                    print(" ", end="")
+                print("")
+    upper(n)
+    lower(n)
 
+hollow_dimond(4)
