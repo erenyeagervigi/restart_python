@@ -44,4 +44,10 @@ def distinct_frequncy(n):
             seen[char] += 1
     values = [i for i in seen.keys()]
     print(len(values))
-distinct_frequncy(nums)
+# distinct_frequncy(nums)
+
+strings = ["h", "e", "l", "l", "o"]
+def reversing(s):
+     print(s[::-1])
+
+reversing(strings)
