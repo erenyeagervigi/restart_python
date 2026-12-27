@@ -33,4 +33,15 @@ def character_frequncy(n):
         if value == highest:
             print(f"highest frequency is {key} occuring {value} times")
 
-character_frequncy(s)
+# character_frequncy(s)
+nums = [1, 2, 2, 3, 1, 4]
+def distinct_frequncy(n):
+    seen = {}
+    for char in n:
+        if char not in seen:
+            seen[char] = 1
+        else:
+            seen[char] += 1
+    values = [i for i in seen.keys()]
+    print(len(values))
+distinct_frequncy(nums)
